@@ -1,12 +1,34 @@
-# AiBOX 安装包镜像
+# AiBOX Downloads
 
-本仓库只托管 **AiBOX 安装包（二进制）的备用下载镜像**，用于在官网下载通道不可用时提供第二个来源。
-AiBOX 应用源码不公开。
+Public download mirror for **AiBOX** installers. Only binary installers are hosted here; the application source code is private.
 
-- 官网：https://aibox.im/
-- 版本清单与校验值：https://aibox.im/api/release
-- 下载页：https://aibox.im/download/
+**Latest release: v0.1.73** · [All releases](https://github.com/imAiBOX/aibox-releases/releases) · [Official website](https://aibox.im/) · [Download page](https://aibox.im/download/)
 
-每个安装包均可用 `https://aibox.im/api/release` 里的 `sha256` 校验；客户端下载后会强制校验摘要，摘要不符会丢弃并换源。
+## Download v0.1.73
 
-> 安装包同样受 AiBOX 使用条款与授权约束；免费下载，激活需兑换码。
+| Platform | Installer | Size | SHA-256 |
+|---|---|---:|---|
+| macOS (Universal, macOS 12+) | [AiBOX-v0.1.73-macos-universal.dmg](https://github.com/imAiBOX/aibox-releases/releases/download/v0.1.73/AiBOX-v0.1.73-macos-universal.dmg) | 17,595,221 bytes | `344512a151871859745016ad9db7682a0bbff7581b20d1100eda7b359035a04e` |
+| Windows (x64) | [AiBOX-v0.1.73-windows-x64.exe](https://github.com/imAiBOX/aibox-releases/releases/download/v0.1.73/AiBOX-v0.1.73-windows-x64.exe) | 22,572,544 bytes | `0fa1dea2f94e5db7e8648882c56906a050e9d5abb27042c49e4a7d1673e28afd` |
+
+Previous release: [v0.1.72](https://github.com/imAiBOX/aibox-releases/releases/tag/v0.1.72)
+
+## Verify your download
+
+Every installer must match the SHA-256 checksum above. Compare it before running the file; if it differs, delete the file and download it again from another source.
+
+```bash
+# macOS
+shasum -a 256 AiBOX-v0.1.73-macos-universal.dmg
+
+# Windows (PowerShell)
+Get-FileHash .\AiBOX-v0.1.73-windows-x64.exe -Algorithm SHA256
+```
+
+The machine-readable version manifest, including checksums and mirror URLs, is available at <https://aibox.im/api/release>. AiBOX itself verifies the SHA-256 of every download and falls back to another mirror if a source fails or returns an unexpected file.
+
+## Notes
+
+- Downloading is free. Using AiBOX on a device requires an activation code.
+- This repository is an official mirror; the primary download page is <https://aibox.im/download/>.
+- AiBOX is not affiliated with the third-party applications listed in its catalog. Their names and trademarks belong to their respective owners.
